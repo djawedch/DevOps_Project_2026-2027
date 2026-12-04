@@ -33,7 +33,6 @@ jobs:
 
   docker-build:
     needs: test
-    if: ${{ hashFiles('Dockerfile') != '' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -41,4 +40,5 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker image
+        if: hashFiles('Dockerfile') != ''
         run: docker build -t annuaire-contacts:latest .

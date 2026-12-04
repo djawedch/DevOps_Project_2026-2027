@@ -43,7 +43,7 @@ Then open a PR: `cicd → main`.
 
 **Job 2 — `docker-build`** (runs on `ubuntu-latest`):
 - `needs: test` → only runs if the tests passed.
-- `if: ${{ hashFiles('Dockerfile') != '' }}` → only runs if the Dockerfile exists in the branch (prevents failure while the Docker teammate's work is still on a separate branch).
+- The **Build Docker image** step uses `if: hashFiles('Dockerfile') != ''` → the build only runs if the Dockerfile exists (prevents failure while the Docker teammate's work is still on a separate branch). `hashFiles()` must be on a **step**, not a job.
 - Step: `docker build -t annuaire-contacts:latest .` → builds the Docker teammate's image.
 
 ## 4. What each task proves to the teacher
