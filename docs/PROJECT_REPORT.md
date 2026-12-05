@@ -274,9 +274,16 @@ target Node.js 20 and are forced to Node.js 24 on current runners — not a fail
 * **Health check?** Polls `/` every 30 s; 3 retries → unhealthy.
 * **`.dockerignore`?** Like `.gitignore` but for the build context.
 
-## 11. Remaining work (after this report)
+## 11. Final state
 
-1. Git member: enable branch protection on `main` (require PR + passing check).
-2. Do **not** merge the old broken `docker` branch; the corrected Docker files are
-   already in PR #1 (`cicd`).
-3. Merge PR #1 into `main`, then everyone runs `git pull`.
+* PR #1 (`cicd → main`) is **merged** — all three roles' deliverables are now on `main`:
+  the Flask app and tests (Git member), the Docker artifacts (completed by the CI/CD
+  member because the teammate's branch was broken), and the CI/CD pipeline + docs.
+* CI runs on every `push` and `pull_request` on `main`:
+  `test` → **4 passed**, then `docker-build` → real `docker build` producing
+  `annuaire-contacts:latest`.
+* The README badge shows the live CI status.
+* The broken `docker` branch is **kept but not merged** — it remains as evidence of
+  the teammate's commits; the corrected Docker files came through PR #1.
+* Git member should enable branch protection on `main` (require a PR and passing checks).
+* Everyone else: `git switch main` then `git pull`.

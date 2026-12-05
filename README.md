@@ -1,5 +1,7 @@
 # DevOps Project (2026–2027)
 
+[![CI](https://github.com/djawedch/DevOps_Project_2026-2027/actions/workflows/ci.yml/badge.svg)](https://github.com/djawedch/DevOps_Project_2026-2027/actions/workflows/ci.yml)
+
 A Python Flask contact-management web application with automated `pytest` unit tests.
 
 ## Project Structure
