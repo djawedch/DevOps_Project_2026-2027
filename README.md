@@ -10,8 +10,10 @@ A Python Flask contact-management web application with automated `pytest` unit t
 * `requirements.txt` — Python dependencies (`Flask`, `pytest`)
 * `.gitignore` — Excludes local virtual environments and cache directories (`venv/`, `__pycache__/`, `.pytest_cache/`)
 * `.github/workflows/ci.yml` — GitHub Actions CI pipeline
+* `Dockerfile`, `docker-compose.yml`, `.dockerignore` — Docker build and run configuration
+* `docs/PROJECT_REPORT.md` — **Complete report: all details, who did what, problems and fixes, Q&A**
 * `docs/CI_CD.md` — Team roles, branches, pipeline and Q&A documentation
-* `docs/DOCKER.md` — Docker setup documentation (from the Docker teammate)
+* `docs/DOCKER.md` — Docker setup documentation
 
 ## Prerequisites (What we need)
 
@@ -79,7 +81,7 @@ Follow these steps to set up the project locally without modifying your global P
 
 ## Docker (teammate's part)
 
-The application can be containerized with Docker. Full instructions are in `docs/DOCKER.md`.
+The application can be containerized with Docker. Full instructions are in `docs/DOCKER.md`, and the complete line-by-line explanation is in `docs/PROJECT_REPORT.md`.
 
 Quick start with Docker Compose:
 
